@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kenny Dorham's Backyard | Live Music Venue & Cultural Arts Garden Austin</title>
+  <meta name="description" content="Historic East Austin outdoor live music venue celebrating jazz, blues, and world music in honor of legendary trumpeter Kenny Dorham. Operated by DiverseArts.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #EFF6FF;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #2563EB;
+      --accent-soft: #DBEAFE;
+      --font-heading: 'Outfit', system-ui, sans-serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      selection-background-color: var(--accent);
+      selection-color: #ffffff;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+    }
+
+    /* 3D and floating badge keyframes */
+    @keyframes float3d {
+      0%, 100% {
+        transform: translateZ(40px) translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateZ(40px) translateY(-10px) rotate(1deg);
+      }
+    }
+
+    @keyframes float3dAlt {
+      0%, 100% {
+        transform: translateZ(35px) translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateZ(35px) translateY(8px) rotate(-1.5deg);
+      }
+    }
+
+    .badge-float-1 {
+      animation: float3d 5.5s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .badge-float-2 {
+      animation: float3dAlt 6.2s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    /* Specular glare & tilt containers */
+    .tilt-container {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .tilt-card {
+      transition: transform 0.15s ease-out, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      position: relative;
+      will-change: transform;
+    }
+
+    .tilt-card .glare-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.45), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      mix-blend-mode: overlay;
+      z-index: 20;
+    }
+
+    /* Scroll reveal transitions */
+    .reveal-3d {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-3d.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Interactive hover glows */
+    .btn-glow {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(37, 99, 235, 0.25);
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-delay: -1ms !important;
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        background-attachment: initial !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0s !important;
+        transition-delay: 0s !important;
+      }
+      .badge-float-1, .badge-float-2 {
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal-3d {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased text-slate-900 bg-[#FAFAFA]">
+
+  <!-- Dismissible Concept Banner -->
+  <aside id="preview-banner" class="bg-blue-600 text-white text-xs sm:text-sm font-medium py-2.5 px-4 shadow-sm relative z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-white/20 text-white">Concept</span>
+        <p class="leading-snug">Custom Website Concept for Kenny Dorham's Backyard - Diverse Arts — Prepared as a Free Preview</p>
+      </div>
+      <button onclick="document.getElementById('preview-banner').style.display='none'" aria-label="Dismiss banner" class="text-white/80 hover:text-white hover:bg-white/10 rounded-full p-1 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform duration-300">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 leading-none">Kenny Dorham's</span>
+          <span class="text-xs uppercase tracking-widest font-semibold text-blue-600 mt-1">Backyard &bull; DiverseArts</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-700">
+        <a href="#events" class="hover:text-blue-600 transition">Live Series</a>
+        <a href="#about" class="hover:text-blue-600 transition">Our Heritage</a>
+        <a href="#reviews" class="hover:text-blue-600 transition">Community Voices</a>
+        <a href="#contact" class="hover:text-blue-600 transition">Location & BYOB</a>
+      </nav>
+
+      <!-- Pill CTA -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+15127904520" class="btn-glow inline-flex items-center gap-2 bg-blue-600 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full shadow-sm hover:bg-blue-700 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span class="hidden sm:inline">Call Box Office</span>
+          <span class="sm:hidden">Call</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Three.js Canvas -->
+  <section class="relative min-h-[92vh] flex items-center overflow-hidden bg-gradient-to-b from-[#EFF6FF] via-[#FAFAFA] to-[#FAFAFA] pt-8 pb-16 lg:py-24">
+    <!-- Three.js 3D Wireframe Canvas -->
+    <div id="hero-3d-canvas" class="absolute inset-0 pointer-events-none z-0" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 space-y-6 reveal-3d">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/80 border border-blue-200 text-blue-700 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+            Historic East Austin Live Music Haven
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+            Austin Blues, Jazz & Soul <span class="text-blue-600 underline decoration-blue-200 decoration-wavy underline-offset-8">Under The Stars</span>.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            Named after the legendary jazz trumpeter Kenny Dorham and stewarded by the Austin Blues Society & DiverseArts. Experience an authentic, open-air cultural sanctuary with regular Monday jams, world grooves, and pure Texas community hospitality.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#events" class="btn-glow inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-blue-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/30 hover:bg-blue-700 transition">
+              Explore Live Sessions
+            </a>
+            <a href="tel:+15127904520" class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white text-slate-800 font-semibold text-sm sm:text-base border border-slate-300 hover:border-blue-400 hover:bg-blue-50/50 shadow-sm transition">
+              +1 512-790-4520
+            </a>
+          </div>
+
+          <!-- Trust Bar -->
+          <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80 max-w-lg">
+            <div>
+              <div class="text-2xl font-black text-slate-900">4.6★</div>
+              <div class="text-xs font-medium text-slate-500">Google Community</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-slate-900">100%</div>
+              <div class="text-xs font-medium text-slate-500">BYOB Friendly</div>
+            </div>
+            <div>
+              <div class="text-2xl font-black text-slate-900">East 11th</div>
+              <div class="text-xs font-medium text-slate-500">Austin, Texas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual with Tilt & Floating Badges -->
+        <div class="lg:col-span-5 relative tilt-container reveal-3d">
+          <div class="tilt-card rounded-3xl p-3 bg-white border border-slate-200/90 shadow-2xl relative" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            
+            <div class="relative overflow-hidden rounded-2xl aspect-[4/5] bg-slate-100">
+              <img 
+                src="https://live.staticflickr.com/65535/54187218379_f5845c167c_b.jpg" 
+                alt="Kenny Dorham's Backyard live outdoor stage and community gathering in East Austin" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+              
+              <div class="absolute bottom-5 left-5 right-5 text-white">
+                <span class="inline-block px-2.5 py-1 rounded bg-blue-600/90 text-[11px] font-bold tracking-wide uppercase mb-1.5">Historic Grounds</span>
+                <p class="font-bold text-lg leading-snug">1106 E 11th Street, Austin</p>
+                <p class="text-xs text-slate-200">Home of the Blue Mondays Series & DiverseArts</p>
+              </div>
+            </div>
+
+            <!-- Floating Badge 1 (Top Left) -->
+            <div class="badge-float-1 absolute -top-5 -left-5 bg-white/95 backdrop-blur-md border border-blue-100 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 z-30">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Austin Blues Society</div>
+                <div class="text-[11px] text-blue-600 font-medium">Monday Night Jam Residency</div>
+              </div>
+            </div>
+
+            <!-- Floating Badge 2 (Bottom Right) -->
+            <div class="badge-float-2 absolute -bottom-6 -right-4 bg-white/95 backdrop-blur-md border border-blue-100 rounded-2xl p-3.5 shadow-xl flex items-center gap-3 z-30">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center">
+                <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-900">Rated 4.6 Stars</div>
+                <div class="text-[11px] text-slate-500">Unpretentious Eastside Vibe</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Services & Series Grid -->
+  <section id="events" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal-3d">
+        <span class="text-xs uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">Signature Programming</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">The East Austin Rhythm Experience</h2>
+        <p class="text-slate-600 mt-3 text-base">From hard-bop homages to electrifying open jam sessions and Latin world beats, Kenny Dorham's Backyard is an open-air listening space like no other.</p>
+      </div>
+
+      <!-- Asymmetric Bento Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Wide Featured Bento Card (col-span-2) -->
+        <div class="md:col-span-2 tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl relative overflow-hidden flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-xs font-semibold text-blue-200 mb-6 border border-white/10">
+                ★ Every Monday Night Tradition
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 text-white">
+                Blue Mondays with The Assorted Chocolates
+              </h3>
+              <p class="text-blue-100/90 text-sm sm:text-base leading-relaxed max-w-xl">
+                Operated in direct kinship with members of the Austin Blues Society. Join seasoned guitarists, brass legends, and vocal powerhouses. Sit in on guitar, bring your favorite refreshments, and witness true Austin blues chemistry under the Texas evening sky.
+              </p>
+            </div>
+
+            <div class="relative z-10 pt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/15">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-semibold tracking-wide text-slate-200">Open Stage &amp; Community Jam Sessions</span>
+              </div>
+              <a href="tel:+15127904520" class="btn-glow inline-flex items-center gap-2 bg-white text-blue-900 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-full hover:bg-blue-50 transition">
+                Call for Musician Sign-Up
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+              </a>
+            </div>
+
+            <!-- Background decorative shape -->
+            <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-500/20 blur-3xl pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- Crisp Bento Card 1 -->
+        <div class="tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-[#EFF6FF] border border-blue-100 rounded-3xl p-8 text-slate-900 shadow-sm hover:shadow-md transition flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mb-6 shadow-md shadow-blue-500/20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">International Grooves</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Regular weekend showcases featuring South American, Afro-Cuban, and diaspora rhythms by acclaimed collectives like Duo NorteSur and Hora Once.
+              </p>
+            </div>
+            <div class="pt-6 font-semibold text-xs text-blue-600 flex items-center gap-1">
+              Global rhythms & outdoor dance &rarr;
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Bento Card 2 -->
+        <div class="tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-white border border-slate-200 rounded-3xl p-8 text-slate-900 shadow-sm hover:shadow-md transition flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-500 text-white flex items-center justify-center mb-6 shadow-md shadow-amber-500/20">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              </div>
+              <h3 class="text-xl font-bold mb-2">BYOB & Neighborhood Relax</h3>
+              <p class="text-slate-600 text-sm leading-relaxed">
+                Unbeatable Eastside outdoor freedom. Guests are welcome to bring personal coolers, folding chairs, and local bites. Liquor store conveniently located directly across East 11th.
+              </p>
+            </div>
+            <div class="pt-6 font-semibold text-xs text-slate-500">
+              Zero Corkage Fees &bull; Casual Yard Seating
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Bento Card 3 -->
+        <div class="md:col-span-2 tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-slate-900 text-white rounded-3xl p-8 sm:p-9 shadow-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative overflow-hidden" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div class="max-w-md">
+              <div class="text-xs uppercase font-bold tracking-wider text-blue-400 mb-2">Preserving East Austin Culture</div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-2">DiverseArts Cultural Works</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Dedicated to documenting and celebrating Black East Austin's musical royalty. Kenny Dorham (1924–1972) played alongside Charlie Parker and Dizzy Gillespie—we keep that fire alive right here on 11th Street.
+              </p>
+            </div>
+            <div class="shrink-0">
+              <a href="#about" class="btn-glow inline-flex items-center gap-2 bg-blue-600 text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-blue-500 transition">
+                Read Our Story
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual About / Why Choose Us Section -->
+  <section id="about" class="py-24 bg-[#EFF6FF] border-y border-blue-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left: Image with 3D Card Treatment -->
+        <div class="lg:col-span-5 tilt-container reveal-3d">
+          <div class="tilt-card bg-white p-3 rounded-3xl border border-blue-200/80 shadow-xl" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div class="rounded-2xl overflow-hidden aspect-[4/5] relative bg-slate-200">
+              <img 
+                src="https://live.staticflickr.com/65535/54187218379_f5845c167c_b.jpg" 
+                alt="Kenny Dorham's Backyard open-air stage and community space in Austin" 
+                loading="lazy" 
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              >
+              <div class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent text-white">
+                <span class="text-xs font-bold uppercase tracking-wider text-blue-300">Preserved Legacy</span>
+                <p class="text-base font-semibold mt-1">Honoring Kenny Dorham (1924–1972), Bebop Trumpet Master born in Texas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Trust Points -->
+        <div class="lg:col-span-7 space-y-8 reveal-3d">
+          <div>
+            <span class="text-xs uppercase tracking-widest font-bold text-blue-600 bg-white px-3 py-1 rounded-full border border-blue-200 shadow-sm">Why Austin Loves The Backyard</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">An East Austin Cultural Landmark Built on Community Music</h2>
+            <p class="text-slate-600 mt-4 text-base leading-relaxed">
+              In a rapidly modernizing Austin, Kenny Dorham's Backyard stands firm as an authentic, grassroots outdoor listening space. Operated by DiverseArts Culture Works, we preserve the storied African American musical heritage of East Austin.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <!-- Point 1 -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold">
+                1
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">Musician-Run Stage Setup</h4>
+                <p class="text-slate-600 text-sm mt-1">
+                  Engineered by players for players. From the drum risers to acoustic monitoring, our stage delivers raw, crisp live jazz, blues, and world music with full sonic fidelity.
+                </p>
+              </div>
+            </div>
+
+            <!-- Point 2 -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold">
+                2
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">Deep East Austin Roots</h4>
+                <p class="text-slate-600 text-sm mt-1">
+                  Located squarely in the historic 11th Street corridor, we bridge historic legacy with living music traditions—fostering intergenerational jam sessions each week.
+                </p>
+              </div>
+            </div>
+
+            <!-- Point 3 -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 font-bold">
+                3
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-900 text-base">Unfiltered Backyard Hospitality</h4>
+                <p class="text-slate-600 text-sm mt-1">
+                  No velvet ropes or overpriced menus. Bring your own drinks, pull up a chair, talk with fellow listeners, and celebrate genuine blues community soul.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section (Actual Scraped Reviews) -->
+  <section id="reviews" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-3d">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">Verified Testimonials</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Direct From East Austin Listeners</h2>
+        </div>
+        <div class="flex items-center gap-2 bg-blue-50 border border-blue-200 px-4 py-2 rounded-2xl">
+          <div class="flex text-amber-500">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          </div>
+          <span class="text-sm font-bold text-slate-800">4.6 / 5.0 Rating</span>
+        </div>
+      </div>
+
+      <!-- Scraped Reviews Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <div class="tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-[#FAFAFA] border border-slate-200/90 rounded-3xl p-8 shadow-sm flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div>
+              <div class="flex text-amber-400 mb-4">
+                ★★★★★
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                &ldquo;A great, welcoming place. I went for the Monday night jam (I was still getting over a bad case of laryngitis but I sat in on guitar). It's BYOB, and the stage setup is very well done. There's a liquor store across the street if you …&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-200 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-xs">
+                MJ
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Visiting Musician</h4>
+                <p class="text-[11px] text-slate-500">Monday Night Jam Session</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-[#EFF6FF] border border-blue-200 rounded-3xl p-8 shadow-md flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div>
+              <div class="flex text-amber-400 mb-4">
+                ★★★★★
+              </div>
+              <p class="text-slate-800 text-sm sm:text-base italic leading-relaxed">
+                &ldquo;Kenny Dorham's backyard is operated by members Of the Austin blues society, and has deep and far reaching roots in East Austin. Kenny Dorham was a jazz trumpeter in the 20th Century. When Blues enthusiasts meet here on Mondays for Blue Mondays with the assorted chocolates....it is a special time.&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-6 border-t border-blue-200 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-blue-700 text-white font-bold flex items-center justify-center text-xs">
+                AB
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Austin Blues Enthusiast</h4>
+                <p class="text-[11px] text-blue-700">East Austin Regular</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="tilt-container reveal-3d">
+          <div class="tilt-card h-full bg-[#FAFAFA] border border-slate-200/90 rounded-3xl p-8 shadow-sm flex flex-col justify-between" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            <div>
+              <div class="flex text-amber-400 mb-4">
+                ★★★★★
+              </div>
+              <p class="text-slate-700 text-sm sm:text-base italic leading-relaxed">
+                &ldquo;I was on Saturday at Kenny Dorham's Backyard enjoying an evening of live outdoor music as part of the International Grooves series. This time they had music from South America by Duo NorteSur and Hora Once. It was a great performace. …&rdquo;
+              </p>
+            </div>
+            <div class="mt-6 pt-6 border-t border-slate-200 flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-slate-800 text-white font-bold flex items-center justify-center text-xs">
+                IG
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-slate-900">Live Music Attendee</h4>
+                <p class="text-[11px] text-slate-500">International Grooves Series</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Contact Section -->
+  <section id="contact" class="py-24 bg-[#EFF6FF] border-t border-blue-100 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Contact Information -->
+        <div class="lg:col-span-5 space-y-8 reveal-3d">
+          <div>
+            <span class="text-xs uppercase tracking-widest font-bold text-blue-600 bg-white px-3 py-1 rounded-full border border-blue-200">Plan Your Visit</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 tracking-tight">Come Hang in the Backyard</h2>
+            <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+              We look forward to welcoming you to East Austin's musical heart. Whether you are bringing your instrument or a folding lawn chair and cooler, our gates are open.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Address Item -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Venue Location</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">1106 E 11th St, Austin, TX 78702, United States</div>
+                <div class="text-xs text-slate-500 mt-1">Directly across from the neighborhood beverage mart</div>
+              </div>
+            </div>
+
+            <!-- Phone Item -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Direct Venue Line</div>
+                <a href="tel:+15127904520" class="text-base font-bold text-blue-600 hover:underline block mt-0.5">+1 512-790-4520</a>
+                <div class="text-xs text-slate-500 mt-1">Inquiries, bookings &amp; volunteer opportunities</div>
+              </div>
+            </div>
+
+            <!-- BYOB Notice Item -->
+            <div class="flex items-start gap-4 p-4 rounded-2xl bg-white border border-blue-100 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0 font-bold">
+                ✓
+              </div>
+              <div>
+                <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Backyard Rules</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">BYOB &amp; Lawn Chairs Welcomed</div>
+                <div class="text-xs text-slate-500 mt-1">Family-friendly atmosphere with local food pop-ups</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <a href="tel:+15127904520" class="btn-glow inline-flex items-center gap-2 bg-blue-600 text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg shadow-blue-600/30 hover:bg-blue-700 transition">
+              Call to Confirm Today's Lineup
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Inquiry / Booking Form -->
+        <div class="lg:col-span-7 tilt-container reveal-3d">
+          <div class="tilt-card bg-white p-8 sm:p-10 rounded-3xl border border-blue-200/90 shadow-xl relative" data-tilt-3d>
+            <div class="glare-overlay"></div>
+            
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Connect With The DiverseArts Team</h3>
+            <p class="text-slate-500 text-sm mb-6">Musician sitting-in inquiries, private cultural events, or community scheduling.</p>
+
+            <form id="inquiry-form" onsubmit="event.preventDefault(); document.getElementById('form-success').classList.remove('hidden'); this.reset();" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="form-name">Your Full Name</label>
+                  <input type="text" id="form-name" required placeholder="Thelonious Parker" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="form-email">Email Address</label>
+                  <input type="email" id="form-email" required placeholder="austinblues@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="form-topic">Inquiry Subject</label>
+                  <select id="form-topic" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition bg-white text-slate-800">
+                    <option>Musician Jam Sit-In</option>
+                    <option>International Grooves Series</option>
+                    <option>DiverseArts Educational Programs</option>
+                    <option>Private Yard Rental / Event</option>
+                    <option>General Information</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="form-phone">Contact Phone</label>
+                  <input type="tel" id="form-phone" placeholder="+1 512-xxx-xxxx" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="form-msg">Your Message or Instrument</label>
+                <textarea id="form-msg" rows="4" required placeholder="Tell us about your interest in Kenny Dorham's Backyard..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm transition"></textarea>
+              </div>
+
+              <button type="submit" class="btn-glow w-full py-3.5 px-6 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm tracking-wide shadow-md transition">
+                Send Inquiry to Backyard Crew
+              </button>
+
+              <div id="form-success" class="hidden p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs sm:text-sm font-medium text-center">
+                ✓ Thank you! We received your note and will be in touch shortly. See you in the Backyard!
+              </div>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-white py-14 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-slate-800">
+        
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 flex items-center justify-center text-white">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div>
+            <div class="font-extrabold text-lg text-white">Kenny Dorham's Backyard</div>
+            <div class="text-xs text-blue-400 font-semibold tracking-wider uppercase">DiverseArts Culture Works</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-medium text-slate-400">
+          <a href="#events" class="hover:text-white transition">Series Schedule</a>
+          <a href="#about" class="hover:text-white transition">Kenny Dorham Legacy</a>
+          <a href="#reviews" class="hover:text-white transition">Reviews</a>
+          <a href="tel:+15127904520" class="hover:text-white transition">+1 512-790-4520</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; <span id="year"></span> Kenny Dorham's Backyard &bull; Diverse Arts. 1106 E 11th St, Austin, TX 78702.</p>
+        <p>Austin Blues Society Community Partner &bull; BYOB Outdoor Venue</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js 3D Background & Interactive Tilt Logic -->
+  <script>
+    // Update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 1. Three.js Background Wireframe Scene with Particle Field
+    (function initThreeBackground() {
+      const container = document.getElementById('hero-3d-canvas');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 24;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Wireframe Icosahedron (Geometric musical vibration representation)
+      const geometry = new THREE.IcosahedronGeometry(11, 2);
+      const wireframeMat = new THREE.MeshBasicMaterial({
+        color: 0x2563EB,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.16
+      });
+      const icosahedron = new THREE.Mesh(geometry, wireframeMat);
+      icosahedron.position.set(10, 0, -4);
+      scene.add(icosahedron);
+
+      // Drifting subtle particles
+      const particleCount = 140;
+      const particleGeo = new THREE.BufferGeometry();
+      const posArray = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount * 3; i++) {
+        posArray[i] = (Math.random() - 0.5) * 45;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+      const particleMat = new THREE.PointsMaterial({
+        size: 0.14,
+        color: 0x3B82F6,
+        transparent: true,
+        opacity: 0.25
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      // Mouse Parallax Lerp
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+        mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      });
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Render loop (60fps)
+      let clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+
+        // Smooth rotation
+        icosahedron.rotation.x = elapsedTime * 0.045;
+        icosahedron.rotation.y = elapsedTime * 0.065;
+        particles.rotation.y = elapsedTime * 0.02;
+
+        // Mouse lerp parallax
+        targetX += (mouseX * 1.8 - targetX) * 0.05;
+        targetY += (mouseY * 1.8 - targetY) * 0.05;
+        camera.position.x = targetX;
+        camera.position.y = targetY;
+        camera.lookAt(scene.position);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // 2. Data-Tilt-3D with Specular Glare & translateZ badge depth
+    (function initTilt3D() {
+      const cards = document.querySelectorAll('[data-tilt-3d]');
+      
+      cards.forEach(card => {
+        const glare = card.querySelector('.glare-overlay');
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          const rotateX = ((y - centerY) / centerY) * -8;
+          const rotateY = ((x - centerX) / centerX) * 8;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`;
+
+          if (glare) {
+            const xPercent = (x / rect.width) * 100;
+            const yPercent = (y / rect.height) * 100;
+            glare.style.opacity = '0.7';
+            glare.style.background = `radial-gradient(circle at ${xPercent}% ${yPercent}%, rgba(255, 255, 255, 0.45), transparent 60%)`;
+          }
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          if (glare) {
+            glare.style.opacity = '0';
+          }
+        });
+      });
+    })();
+
+    // 3. Scroll Reveal via IntersectionObserver
+    (function initScrollReveal() {
+      const reveals = document.querySelectorAll('.reveal-3d');
+      if (!('IntersectionObserver' in window)) {
+        reveals.forEach(el => el.classList.add('active'));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
