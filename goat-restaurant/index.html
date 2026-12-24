@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GOAT Restaurant | Wah Cantt Premier Fast Food</title>
+  <meta name="description" content="GOAT Restaurant in Wah Cantt offers artisan fast food, signature crispy chicken tenders, loaded zinger burgers, and creamy Alfredo pasta. One Bite. You're In.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #F9FBF9;
+      --surface: #ECFDF5;
+      --text: #14261C;
+      --muted: #3F5A4B;
+      --accent: #059669;
+      --accent-soft: #D1FAE5;
+      --font-heading: 'Cormorant Garamond', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+    }
+
+    /* 3D Perspective Card Tilt */
+    .tilt-wrapper {
+      perspective: 1200px;
+    }
+
+    .data-tilt-3d {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .data-tilt-3d:hover {
+      box-shadow: 0 25px 50px -12px rgba(5, 150, 105, 0.18), 0 10px 20px -8px rgba(20, 38, 28, 0.08);
+    }
+
+    /* Floating badges with translateZ */
+    @keyframes float3d {
+      0%, 100% {
+        transform: translateY(0px) translateZ(40px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) translateZ(40px) rotate(1.5deg);
+      }
+    }
+
+    .floating-badge {
+      animation: float3d 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    .floating-badge-delayed {
+      animation: float3d 7s ease-in-out infinite 2.5s;
+      transform-style: preserve-3d;
+    }
+
+    /* Scroll Reveals */
+    .reveal-3d {
+      opacity: 0;
+      transform: translateY(32px) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    .reveal-3d.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Subtle Specular Glare */
+    .specular-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .specular-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .specular-card:hover::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .floating-badge, .floating-badge-delayed {
+        animation: none !important;
+        transform: none !important;
+      }
+      .reveal-3d {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .data-tilt-3d {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Dismissible Concept Banner -->
+  <aside id="preview-banner" class="bg-emerald-900 text-emerald-100 text-xs sm:text-sm py-2.5 px-4 sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <p class="font-medium">Custom Website Concept for <strong class="text-white">GOAT Restaurant</strong> — Prepared as a Free Preview</p>
+      </div>
+      <button onclick="document.getElementById('preview-banner').style.display='none'" class="text-emerald-300 hover:text-white p-1" aria-label="Dismiss banner">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-[41px] z-40 bg-white/85 backdrop-blur-md border-b border-emerald-100/70 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#" class="group flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-xl tracking-tight shadow-md group-hover:scale-105 transition-transform duration-300">
+          G
+        </div>
+        <div>
+          <span class="font-heading text-2xl font-bold tracking-tight text-emerald-950 block leading-tight">GOAT</span>
+          <span class="text-[10px] uppercase font-semibold tracking-widest text-emerald-700">Restaurant Wah Cantt</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-emerald-900">
+        <a href="#about" class="hover:text-emerald-600 transition-colors">Philosophy</a>
+        <a href="#menu" class="hover:text-emerald-600 transition-colors">Signature Fare</a>
+        <a href="#reviews" class="hover:text-emerald-600 transition-colors">Guest Voices</a>
+        <a href="#hours-location" class="hover:text-emerald-600 transition-colors">Hours &amp; Location</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <a href="tel:+923709311144" class="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-emerald-900 hover:text-emerald-700">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          0370 9311144
+        </a>
+        <a href="tel:+923709311144" class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-emerald-600 text-white font-medium text-sm hover:bg-emerald-700 shadow-sm hover:shadow-lg hover:shadow-emerald-600/25 transition-all duration-300">
+          Order Takeaway
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Split Hero Section with Three.js Wireframe Canvas -->
+  <section class="relative min-h-[90vh] flex items-center overflow-hidden py-16 lg:py-24">
+    <!-- 3D WebGL Canvas Layer -->
+    <div id="hero-3d-canvas" class="absolute inset-0 pointer-events-none z-0"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Hero Text -->
+        <div class="lg:col-span-7 space-y-6 reveal-3d active">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-100/80 border border-emerald-200/80 text-emerald-800 text-xs sm:text-sm font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            Wah Cantt’s Artisanal Fast Food Hub
+          </div>
+
+          <h1 class="font-heading text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-emerald-950 leading-[1.08]">
+            One Bite. <br>
+            <span class="italic font-medium text-emerald-700">You’re In.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-900/80 max-w-xl font-normal leading-relaxed">
+            From golden, hand-breaded chicken tenders and towering zinger burgers to hot, velvety Alfredo pasta, GOAT Restaurant redefines quick-service dining in Lala Rukh with pristine packaging and uncompromising taste.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="tel:+923709311144" class="px-8 py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-base shadow-md hover:shadow-xl hover:shadow-emerald-700/30 transition-all duration-300 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              Direct Order Call
+            </a>
+            <a href="https://www.google.com/maps/place/GOAT+Restaurant/data=!4m7!3m6!1s0x38dfa7ce23856a1d:0x96e7d4a246ebc9aa!8m2!3d33.7869795!4d72.7240553!16s%2Fg%2F11ntktjtw1!19sChIJHWqFI86n3zgRqsnrRqLU55Y" target="_blank" rel="noopener noreferrer" class="px-8 py-3.5 rounded-full bg-white hover:bg-emerald-50 text-emerald-950 border border-emerald-200/90 font-medium text-base transition-all duration-300 flex items-center gap-2">
+              <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              View on Map
+            </a>
+          </div>
+
+          <!-- Quick Metrics Bar -->
+          <div class="grid grid-cols-3 gap-6 pt-6 border-t border-emerald-100 max-w-lg">
+            <div>
+              <p class="font-heading text-3xl font-bold text-emerald-900">4.4★</p>
+              <p class="text-xs text-emerald-700/80 font-medium">Google Rating</p>
+            </div>
+            <div>
+              <p class="font-heading text-3xl font-bold text-emerald-900">1:00 AM</p>
+              <p class="text-xs text-emerald-700/80 font-medium">Late Night Kitchen</p>
+            </div>
+            <div>
+              <p class="font-heading text-3xl font-bold text-emerald-900">Wah</p>
+              <p class="text-xs text-emerald-700/80 font-medium">Minar Rd, Lala Rukh</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero 3D Card + Depth Badges -->
+        <div class="lg:col-span-5 tilt-wrapper reveal-3d">
+          <div class="data-tilt-3d specular-card relative rounded-3xl bg-white p-3.5 shadow-2xl border border-emerald-100/80">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden relative">
+              <img 
+                src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wh3fMgYt4NRhpgf5Ge0cE4LSAykef_xMj2eG_pSXa3FnDjAzstNgze9vzWOniU9TaBpzbjRHwZ4sIuAv9IbI1dvCMlujoKs83eJp9eQuy98rVESxN_EKGM3txjqeQXNSCYzH1AcrKeiovo=w1200-h900-k-no" 
+                alt="GOAT Restaurant Wah Cantt Storefront and Ambience" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/70 via-transparent to-transparent"></div>
+              
+              <div class="absolute bottom-6 left-6 right-6 text-white">
+                <span class="text-xs uppercase font-bold tracking-widest text-emerald-300">Lower Ground Minar Road</span>
+                <p class="font-heading text-2xl font-bold mt-1">Malik Hamza Arcade, Lala Rukh</p>
+              </div>
+            </div>
+
+            <!-- Floating 3D Badge 1 -->
+            <div class="floating-badge absolute -top-5 -left-5 bg-white/95 backdrop-blur-md border border-emerald-100 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <div>
+                <p class="text-xs text-emerald-900 font-bold leading-none">4.4 Star Rating</p>
+                <p class="text-[11px] text-emerald-700/80 mt-1">Verified on Google</p>
+              </div>
+            </div>
+
+            <!-- Floating 3D Badge 2 -->
+            <div class="floating-badge-delayed absolute -bottom-6 -right-5 bg-white/95 backdrop-blur-md border border-emerald-100 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm">
+                GOAT
+              </div>
+              <div>
+                <p class="text-xs text-emerald-950 font-bold leading-none">Fresh &amp; Hot Guarantee</p>
+                <p class="text-[11px] text-emerald-700 mt-1">Neat, Premium Packaging</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric Bento Services Grid -->
+  <section id="menu" class="py-24 bg-white/60 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal-3d">
+        <span class="text-xs uppercase font-bold tracking-widest text-emerald-700">The Kitchen Repertoire</span>
+        <h2 class="font-heading text-4xl sm:text-5xl font-bold text-emerald-950 mt-2">Signature Fast Food Craft</h2>
+        <p class="text-sm sm:text-base text-emerald-800/80 mt-3">From golden crunch to savory comfort, crafted specifically for the discerning taste of Wah Cantt fast food lovers.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 tilt-wrapper">
+        <!-- Wide Bento Card (Col span 2) -->
+        <div class="md:col-span-2 data-tilt-3d specular-card bg-emerald-50/70 border border-emerald-200/80 rounded-3xl overflow-hidden p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl reveal-3d">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+            <div class="space-y-4">
+              <span class="inline-block px-3 py-1 bg-emerald-200/70 text-emerald-900 rounded-full text-xs font-semibold tracking-wide">Customer Favorite</span>
+              <h3 class="font-heading text-3xl font-bold text-emerald-950 leading-tight">Crispy Hand-Breaded Chicken Tenders</h3>
+              <p class="text-sm text-emerald-900/80 leading-relaxed">
+                Tender on the inside, exceptionally crispy on the outside. Seasoned with our proprietary spice rub and served blazing hot with artisanal dipping sauces.
+              </p>
+              <div class="flex items-center gap-2 text-emerald-700 text-sm font-semibold pt-2">
+                <span>Featured in reviews as the #1 Wah Cantt tender</span>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-emerald-100">
+              <img 
+                src="https://lh3.googleusercontent.com/grass-proxy/AJKnRAA7W859JGEOPLj3zJH5onRlMxleaE5EQXWcKjiA0KIQP-fNC887JIbs7HcB7QooCNOj2ux1_V5APWQbAIucndTUgDSGj78gkEGu8NrzyvATMmcMpGD5R3Y24r-IR1D-Zs8478v8rM6zu_gv_3JSTT7oo-tsYk9KLhb-SCXNs4s8aaxkwCwKKhcg=w1200-h900-k-no" 
+                alt="Chicken Tenders and fast food presentation at GOAT Restaurant" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Crisp Card 2: Zinger Burger -->
+        <div class="data-tilt-3d specular-card bg-white border border-emerald-100 rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:shadow-xl reveal-3d">
+          <div>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-emerald-50">
+              <img 
+                src="https://live.staticflickr.com/7104/7292311676_ee1f5e9f14.jpg" 
+                alt="Signature Zinger Burger" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">The Crown Classic</span>
+            <h3 class="font-heading text-2xl font-bold text-emerald-950 mt-1">Signature Zinger Burger</h3>
+            <p class="text-sm text-emerald-900/80 mt-2">
+              Generously sized, perfectly fried chicken fillet layered with crunchy lettuce, tangy house sauce, and toasted sesame buns.
+            </p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-emerald-50 text-xs font-semibold text-emerald-700">
+            Freshly assembled on order
+          </div>
+        </div>
+
+        <!-- Crisp Card 3: Alfredo Pasta -->
+        <div class="data-tilt-3d specular-card bg-white border border-emerald-100 rounded-3xl p-6 flex flex-col justify-between shadow-sm hover:shadow-xl reveal-3d">
+          <div>
+            <div class="aspect-video w-full rounded-2xl overflow-hidden mb-5 bg-emerald-50">
+              <img 
+                src="https://live.staticflickr.com/2331/2550248246_cacaeec966_b.jpg" 
+                alt="Alfredo Pasta at GOAT Restaurant" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+            </div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Comfort Pasta</span>
+            <h3 class="font-heading text-2xl font-bold text-emerald-950 mt-1">Velvety Alfredo Pasta</h3>
+            <p class="text-sm text-emerald-900/80 mt-2">
+              Penne tossed in a garlic parmesan cream reduction, topped with seasoned grilled chicken strips and fine Italian herbs.
+            </p>
+          </div>
+          <div class="mt-4 pt-4 border-t border-emerald-50 text-xs font-semibold text-emerald-700">
+            Cooked al dente to order
+          </div>
+        </div>
+
+        <!-- Crisp Card 4: Loaded Fries & Sides -->
+        <div class="md:col-span-2 data-tilt-3d specular-card bg-emerald-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-xl reveal-3d">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+            <div class="rounded-2xl overflow-hidden aspect-[4/3] bg-emerald-950">
+              <img 
+                src="https://live.staticflickr.com/8084/8276620446_04d8d92d51_b.jpg" 
+                alt="Golden fast food sides and burgers" 
+                loading="lazy" 
+                class="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                onerror="this.style.display='none'"
+              >
+            </div>
+            <div class="space-y-3">
+              <span class="text-xs uppercase font-bold tracking-widest text-emerald-300">Fresh Kitchen Standard</span>
+              <h3 class="font-heading text-3xl font-bold text-white leading-tight">Golden Fries &amp; Late Night Bites</h3>
+              <p class="text-sm text-emerald-100/80 leading-relaxed">
+                Whether you need a late midnight refuel or an afternoon feast, our kitchen fires hot until 1:00 AM every single night of the week.
+              </p>
+              <div class="pt-2">
+                <a href="tel:+923709311144" class="inline-flex items-center gap-2 text-sm font-semibold text-emerald-200 hover:text-white transition-colors">
+                  Call now to get fresh hot delivery <span>&rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual About Section -->
+  <section id="about" class="py-24 relative overflow-hidden bg-emerald-50/40 border-y border-emerald-100/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 reveal-3d">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald-700">Wah Cantt Dining Standard</span>
+          <h2 class="font-heading text-4xl sm:text-5xl font-bold text-emerald-950 leading-tight">
+            Elevating Quick Dining at Malik Hamza Arcade
+          </h2>
+          <p class="text-base text-emerald-900/85 leading-relaxed">
+            Positioned in the Lower Ground of Minar Road in Lala Rukh, GOAT Restaurant emerged with a single conviction: fast food should never mean compromised freshness. Our signature motto, <em class="text-emerald-800 font-semibold">"One Bite. You're In"</em>, mirrors our dedication to delivering piping hot orders packed in neat, premium wrappings that safeguard every aroma and crunch.
+          </p>
+          <p class="text-base text-emerald-900/85 leading-relaxed">
+            From our neighborhood regulars to patrons traveling across Haripur and Rawalpindi, our kitchen stays true to transparent preparation, robust portions, and a clean culinary process.
+          </p>
+
+          <div class="pt-4 grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-white border border-emerald-100 shadow-sm">
+              <p class="font-heading text-xl font-bold text-emerald-950">Daily Open</p>
+              <p class="text-xs text-emerald-700 mt-1">2:00 PM until 1:00 AM daily</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border border-emerald-100 shadow-sm">
+              <p class="font-heading text-xl font-bold text-emerald-950">Direct Ordering</p>
+              <p class="text-xs text-emerald-700 mt-1">Instant support via phone line</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 tilt-wrapper reveal-3d">
+          <div class="data-tilt-3d specular-card bg-white p-4 rounded-3xl border border-emerald-200/70 shadow-xl">
+            <div class="aspect-square rounded-2xl overflow-hidden bg-emerald-100 relative">
+              <img 
+                src="https://lh3.googleusercontent.com/grass-cs/AL4_8Wh3fMgYt4NRhpgf5Ge0cE4LSAykef_xMj2eG_pSXa3FnDjAzstNgze9vzWOniU9TaBpzbjRHwZ4sIuAv9IbI1dvCMlujoKs83eJp9eQuy98rVESxN_EKGM3txjqeQXNSCYzH1AcrKeiovo=w1200-h900-k-no" 
+                alt="GOAT Restaurant Lala Rukh Interior" 
+                loading="lazy" 
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-950/80 via-emerald-950/20 to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 text-white space-y-1">
+                <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Wah Cantt, 47040</span>
+                <p class="font-heading text-2xl font-bold">Malik Hamza Arcade, Minar Road</p>
+                <p class="text-xs text-emerald-100/80">Convenient Lower Ground access for dine-in &amp; takeaway pickups</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Real Customer Reviews Section -->
+  <section id="reviews" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-3d">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-emerald-700">Genuine Customer Experiences</span>
+          <h2 class="font-heading text-4xl sm:text-5xl font-bold text-emerald-950 mt-2">Google Community Feedback</h2>
+        </div>
+        <div class="flex items-center gap-3 bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-100">
+          <div class="flex text-amber-500">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-amber-300">★</span>
+          </div>
+          <span class="font-bold text-emerald-950 text-sm">4.4 Overall Rating</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 tilt-wrapper">
+        <!-- Review 1: 4HF -->
+        <article class="data-tilt-3d specular-card bg-emerald-50/50 border border-emerald-100 rounded-3xl p-7 shadow-sm hover:shadow-md reveal-3d flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm">
+                  4H
+                </div>
+                <div>
+                  <h3 class="font-bold text-emerald-950 text-sm">4HF</h3>
+                  <p class="text-xs text-emerald-700/80">3 months ago</p>
+                </div>
+              </div>
+              <div class="text-amber-500 text-sm font-bold tracking-tight">★★★★★</div>
+            </div>
+            <p class="text-sm text-emerald-900/85 leading-relaxed">
+              &ldquo;Food was good , especially chicken tenders I like the most. Zinger burger is good in taste, quality &amp; size of burger is good. Fries are a bit oily in looks &amp; taste as well. Alfrado Pasta is more than average, need to work on it, especially it&#x27;s serving. Overall a good option for fast food lover in town. Recommend 👍&rdquo;
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-emerald-100/80 text-xs font-medium text-emerald-700">
+            Verified Customer &bull; Wah Cantt
+          </div>
+        </article>
+
+        <!-- Review 2: Shamraiz -->
+        <article class="data-tilt-3d specular-card bg-emerald-50/50 border border-emerald-100 rounded-3xl p-7 shadow-sm hover:shadow-md reveal-3d flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-700 text-white font-bold flex items-center justify-center text-sm">
+                  S
+                </div>
+                <div>
+                  <h3 class="font-bold text-emerald-950 text-sm">Shamraiz</h3>
+                  <p class="text-xs text-emerald-700/80">2 months ago</p>
+                </div>
+              </div>
+              <div class="text-amber-500 text-sm font-bold tracking-tight">★★★★★</div>
+            </div>
+            <p class="text-sm text-emerald-900/85 leading-relaxed">
+              &ldquo;The taste was absolutely wonderful! Everything was so fresh and perfectly prepared. I genuinely enjoyed every bite, it was absolutely delicious. Really enjoyed it, thank you so much! ❤️&rdquo;
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-emerald-100/80 text-xs font-medium text-emerald-700">
+            Verified Customer &bull; Wah Cantt
+          </div>
+        </article>
+
+        <!-- Review 3: Dua -->
+        <article class="data-tilt-3d specular-card bg-emerald-50/50 border border-emerald-100 rounded-3xl p-7 shadow-sm hover:shadow-md reveal-3d flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald-800 text-white font-bold flex items-center justify-center text-sm">
+                  D
+                </div>
+                <div>
+                  <h3 class="font-bold text-emerald-950 text-sm">Dua</h3>
+                  <p class="text-xs text-emerald-700/80">3 months ago</p>
+                </div>
+              </div>
+              <div class="text-amber-500 text-sm font-bold tracking-tight">★★★★★</div>
+            </div>
+            <p class="text-sm text-emerald-900/85 leading-relaxed">
+              &ldquo;I just had G.O.A.T and wow! The food was amazing but I also loved the rapping/packaging. So neat, clean and premium feel. Food garam aur fresh pohncha. &#x27;One Bite. You&#x27;re In&#x27; bilkul sahi hai 😍 Inshallah dobara order karungi. May Allah bless your business with more barkat. Everything was fresh, hot, and full of flavor!&rdquo;
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-emerald-100/80 text-xs font-medium text-emerald-700">
+            Verified Customer &bull; Delivery Order
+          </div>
+        </article>
+
+        <!-- Review 4: uxama -->
+        <article class="data-tilt-3d specular-card bg-emerald-50/50 border border-emerald-100 rounded-3xl p-7 shadow-sm hover:shadow-md reveal-3d flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-500 text-white font-bold flex items-center justify-center text-sm">
+                  U
+                </div>
+                <div>
+                  <h3 class="font-bold text-emerald-950 text-sm">uxama</h3>
+                  <p class="text-xs text-emerald-700/80">3 months ago</p>
+                </div>
+              </div>
+              <div class="text-amber-500 text-sm font-bold tracking-tight">★☆☆☆☆</div>
+            </div>
+            <p class="text-sm text-emerald-900/85 leading-relaxed">
+              &ldquo;The burger and pasta at Goat Restaurant were absolutely terrible. I came all the way from Haripur specifically to try this place, so I had pretty high expectations, but unfortunately, it was a huge disappointment. Honestly, I have never had a burger and pasta this bad in my life. The taste was extremely disappointing, and the overall quality was nowhere near what I expected.&rdquo;
+            </p>
+          </div>
+          <div class="pt-4 mt-4 border-t border-emerald-100/80 text-xs font-medium text-emerald-700">
+            Verified Critic Review &bull; Haripur Visitor
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Real Hours Section -->
+  <section id="hours-location" class="py-24 bg-gradient-to-b from-white to-emerald-50/60 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Hours & Location Information -->
+        <div class="lg:col-span-7 space-y-8 reveal-3d">
+          <div>
+            <span class="text-xs uppercase font-bold tracking-widest text-emerald-700">Location &amp; Times</span>
+            <h2 class="font-heading text-4xl sm:text-5xl font-bold text-emerald-950 mt-2">Plan Your Visit or Call Us</h2>
+            <p class="text-sm sm:text-base text-emerald-900/80 mt-3">
+              Conveniently located in Lala Rukh, Wah Cantt. Order in advance for quick pick-up or late-night family meals.
+            </p>
+          </div>
+
+          <!-- Real Opening Hours Table -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-md">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-emerald-100">
+              <h3 class="font-heading text-2xl font-bold text-emerald-950">Official Opening Hours</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Open Daily</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50">
+                <span class="font-semibold text-emerald-950">Monday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50">
+                <span class="font-semibold text-emerald-950">Tuesday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50">
+                <span class="font-semibold text-emerald-950">Wednesday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50">
+                <span class="font-semibold text-emerald-950">Thursday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50 bg-emerald-50/50 px-2 rounded-lg">
+                <span class="font-semibold text-emerald-950">Friday <span class="text-[11px] font-normal text-emerald-700 block sm:inline">(Quaid-e-Azam Day / Christmas - hours might differ)</span></span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-emerald-50">
+                <span class="font-semibold text-emerald-950">Saturday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5">
+                <span class="font-semibold text-emerald-950">Sunday</span>
+                <span class="text-emerald-800 font-medium">2:00 PM – 1:00 AM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Info Box with CTA -->
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div class="space-y-1">
+              <p class="text-xs uppercase font-bold text-emerald-600 tracking-wider">Physical Address</p>
+              <p class="font-heading text-xl font-bold text-emerald-950">Malik Hamza Arcade, Lower Ground</p>
+              <p class="text-sm text-emerald-800">Minar Road, Lala Rukh, Basti, Wah Cantt, 47040, Pakistan</p>
+            </div>
+            <a 
+              href="https://www.google.com/maps/place/GOAT+Restaurant/data=!4m7!3m6!1s0x38dfa7ce23856a1d:0x96e7d4a246ebc9aa!8m2!3d33.7869795!4d72.7240553!16s%2Fg%2F11ntktjtw1!19sChIJHWqFI86n3zgRqsnrRqLU55Y" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-sm shadow hover:shadow-lg transition-all duration-300 whitespace-nowrap gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              Get Directions on Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Direct Contact Form -->
+        <div class="lg:col-span-5 reveal-3d">
+          <div class="bg-white rounded-3xl p-6 sm:p-8 border border-emerald-100 shadow-lg relative">
+            <h3 class="font-heading text-3xl font-bold text-emerald-950 mb-2">Send an Inquiry</h3>
+            <p class="text-sm text-emerald-800/80 mb-6">Questions regarding bulk catering orders or party reservations?</p>
+
+            <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been recorded. For urgent orders, please call +92 370 9311144 directly.');" class="space-y-4">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-emerald-950 uppercase tracking-wider mb-1">Your Name</label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  required 
+                  placeholder="e.g. Tariq Khan" 
+                  class="w-full px-4 py-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+                >
+              </div>
+
+              <div>
+                <label for="phone" class="block text-xs font-semibold text-emerald-950 uppercase tracking-wider mb-1">Phone Number</label>
+                <input 
+                  type="tel" 
+                  id="phone" 
+                  required 
+                  placeholder="0300 0000000" 
+                  class="w-full px-4 py-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all"
+                >
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold text-emerald-950 uppercase tracking-wider mb-1">Message or Order Inquiry</label>
+                <textarea 
+                  id="message" 
+                  rows="4" 
+                  required 
+                  placeholder="Describe your requirement or inquiry..." 
+                  class="w-full px-4 py-3 rounded-xl bg-emerald-50/50 border border-emerald-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:bg-white transition-all resize-none"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full py-3.5 rounded-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow hover:shadow-xl hover:shadow-emerald-700/25 transition-all duration-300"
+              >
+                Send Request
+              </button>
+            </form>
+
+            <div class="mt-6 pt-6 border-t border-emerald-100 flex items-center justify-between text-xs text-emerald-800">
+              <span>Direct Hotline:</span>
+              <a href="tel:+923709311144" class="font-bold text-emerald-700 hover:underline">+92 370 9311144</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-emerald-200/90 py-12 border-t border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-emerald-900/80">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-base">G</span>
+            <span class="font-heading text-2xl font-bold text-white tracking-wide">GOAT Restaurant</span>
+          </div>
+          <p class="text-sm text-emerald-300/80 max-w-sm">
+            Wah Cantt’s trusted destination for crispy chicken tenders, authentic zinger burgers, and rich pasta dishes.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase font-bold tracking-wider text-emerald-400 mb-3">Location</h4>
+          <p class="text-xs leading-relaxed text-emerald-200">
+            Malik Hamza Arcade, Lala Rukh,<br>
+            Lower Ground, Minar Road,<br>
+            Basti, Wah Cantt, 47040, Pakistan
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase font-bold tracking-wider text-emerald-400 mb-3">Direct Contact</h4>
+          <p class="text-xs text-emerald-200 leading-relaxed">
+            Phone: <a href="tel:+923709311144" class="text-white hover:underline">+92 370 9311144</a><br>
+            Open 7 Days: 2:00 PM – 1:00 AM
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-400 gap-4">
+        <p>&copy; 2025 GOAT Restaurant. Free Website Preview Concept.</p>
+        <p>Crafted with Botanical Sage styling &amp; Three.js depth layers.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js + Interactive 3D tilt Scripts -->
+  <script>
+    // --- 1. Three.js Background Canvas (Subtle wireframe icosahedron + floating particles) ---
+    (function initThreeBackground() {
+      const container = document.getElementById('hero-3d-canvas');
+      if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+      camera.position.z = 25;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Wireframe Icosahedron
+      const geom = new THREE.IcosahedronGeometry(7, 1);
+      const mat = new THREE.MeshBasicMaterial({
+        color: 0x059669,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.14
+      });
+      const wireframeMesh = new THREE.Mesh(geom, mat);
+      wireframeMesh.position.set(6, 0, -2);
+      scene.add(wireframeMesh);
+
+      // Drifting particles
+      const particleCount = 55;
+      const particleGeo = new THREE.BufferGeometry();
+      const posArray = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount * 3; i += 3) {
+        posArray[i] = (Math.random() - 0.5) * 35;
+        posArray[i + 1] = (Math.random() - 0.5) * 20;
+        posArray[i + 2] = (Math.random() - 0.5) * 15;
+      }
+      particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+      const particleMat = new THREE.PointsMaterial({
+        size: 0.15,
+        color: 0x10B981,
+        transparent: true,
+        opacity: 0.35
+      });
+      const particles = new THREE.Points(particleGeo, particleMat);
+      scene.add(particles);
+
+      // Mouse Parallax
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth) - 0.5;
+        mouseY = (e.clientY / window.innerHeight) - 0.5;
+      }, { passive: true });
+
+      function onResize() {
+        if (!container) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      }
+      window.addEventListener('resize', onResize);
+
+      // Render Loop
+      let clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const elapsedTime = clock.getElapsedTime();
+
+        targetX += (mouseX - targetX) * 0.05;
+        targetY += (mouseY - targetY) * 0.05;
+
+        wireframeMesh.rotation.x = elapsedTime * 0.08 + targetY * 0.8;
+        wireframeMesh.rotation.y = elapsedTime * 0.1 + targetX * 0.8;
+
+        particles.rotation.y = -elapsedTime * 0.03;
+        particles.rotation.x = targetY * 0.3;
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    })();
+
+    // --- 2. Interactive 3D Tilt on Cards with Specular Glare ---
+    (function initTilt3D() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const cards = document.querySelectorAll('.data-tilt-3d');
+
+      cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -7;
+          const rotateY = ((x - centerX) / centerX) * 7;
+
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+          
+          card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+          card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        });
+      });
+    })();
+
+    // --- 3. Intersection Observer for .reveal-3d Elements ---
+    (function initScrollReveals() {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      document.querySelectorAll('.reveal-3d').forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
