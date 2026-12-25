@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr Samina Sohail | Laseron Skin Clinic — Islamabad</title>
+  <meta name="description" content="Laseron Skin Clinic by Dr. Samina Sohail in F-8/4, Islamabad. Dedicated clinical dermatology, laser aesthetics, and tailored ethical skin care.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBg: '#F9FBF9',
+            brandSurface: '#ECFDF5',
+            brandText: '#14261C',
+            brandMuted: '#3F5A4B',
+            brandAccent: '#059669',
+            brandAccentSoft: '#D1FAE5',
+          },
+          fontFamily: {
+            heading: ['"Cormorant Garamond"', 'system-ui', 'serif'],
+            body: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #F9FBF9;
+      --surface: #ECFDF5;
+      --text: #14261C;
+      --muted: #3F5A4B;
+      --accent: #059669;
+      --accent-soft: #D1FAE5;
+      --font-heading: 'Cormorant Garamond', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: var(--font-heading);
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #059669, #10B981);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Cursor glare / spotlight */
+    #cursor-spotlight {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.08) 0%, rgba(209, 250, 229, 0.02) 60%, transparent 80%);
+      transform: translate(-50%, -50%);
+      z-index: 40;
+      transition: transform 0.15s ease-out, opacity 0.3s ease;
+    }
+
+    /* Architectural grid background */
+    .grid-lines {
+      background-size: 60px 60px;
+      background-image: 
+        linear-gradient(to right, rgba(20, 38, 28, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 38, 28, 0.04) 1px, transparent 1px);
+    }
+
+    /* Magnetic CTA lift */
+    .magnetic-btn {
+      transition: transform 0.25s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+    .magnetic-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      #cursor-spotlight { display: none; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brandAccentSoft selection:text-brandText">
+
+  <!-- Top Scroll Progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Cursor Spotlight -->
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Preview Banner -->
+  <aside id="preview-banner" class="bg-brandSurface border-b border-brandAccentSoft text-brandMuted text-xs sm:text-sm py-2.5 px-4 relative z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-brandAccent animate-pulse"></span>
+        <p class="font-medium tracking-wide">
+          Custom Website Concept for <strong class="text-brandText">Dr Samina Sohail | Laseron Skin Clinic</strong> — Prepared as a Free Preview
+        </p>
+      </div>
+      <button onclick="document.getElementById('preview-banner').style.display='none'" class="text-brandMuted hover:text-brandText font-semibold p-1 text-xs uppercase tracking-wider transition-colors" aria-label="Dismiss banner">
+        Dismiss ✕
+      </button>
+    </div>
+  </aside>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 bg-brandBg/95 backdrop-blur-md border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Clinic Brand -->
+      <a href="#" class="group flex flex-col">
+        <span class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-brandText group-hover:text-brandAccent transition-colors">
+          Dr. Samina Sohail
+        </span>
+        <span class="text-xs uppercase tracking-widest text-brandMuted font-semibold">
+          Laseron Skin Clinic • Islamabad
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brandMuted">
+        <a href="#clinical-philosophy" class="hover:text-brandAccent transition-colors">Philosophy</a>
+        <a href="#services-explorer" class="hover:text-brandAccent transition-colors">Practice Areas</a>
+        <a href="#reviews" class="hover:text-brandAccent transition-colors">Patient Verified Experiences</a>
+        <a href="#location-hours" class="hover:text-brandAccent transition-colors">Hours &amp; Location</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-3">
+        <a href="tel:+923030509745" class="hidden sm:inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brandMuted hover:text-brandText px-3 py-2 border border-emerald-900/10 rounded">
+          <svg class="w-3.5 h-3.5 text-brandAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+          +92 303 0509745
+        </a>
+        <a href="#consultation-scheduler" class="magnetic-btn inline-flex items-center justify-center bg-brandAccent text-white text-xs sm:text-sm font-semibold uppercase tracking-wider px-5 py-2.5 rounded shadow-sm hover:bg-emerald-700">
+          Book Consultation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Architectural Grid & Three.js Canvas -->
+  <section class="relative min-h-[85vh] flex items-center border-b border-emerald-900/10 grid-lines overflow-hidden py-16 lg:py-24">
+    <!-- Three.js Minimal Geometric Background Mesh -->
+    <div id="threejs-hero-container" class="absolute inset-0 pointer-events-none opacity-40 z-0" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 bg-brandSurface border border-brandAccentSoft rounded-full text-brandAccent text-xs font-semibold tracking-wider uppercase">
+            <span class="w-1.5 h-1.5 rounded-full bg-brandAccent"></span>
+            F-8/4 Clinical Practice • Dermatology &amp; Laser
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-brandText leading-[1.08] tracking-tight">
+            Evidence-Based Skin Health &amp; Ethical Aesthetics.
+          </h1>
+
+          <p class="text-base sm:text-lg text-brandMuted max-w-2xl leading-relaxed">
+            Led by Dr. Samina Sohail, Laseron Skin Clinic delivers precise, highly personalized aesthetic and clinical treatments in Islamabad. We prioritize only what is genuinely required for your long-term skin health.
+          </p>
+
+          <div class="pt-2 flex flex-wrap gap-4 items-center">
+            <a href="#consultation-scheduler" class="magnetic-btn px-6 py-3.5 bg-brandText text-white text-sm font-semibold tracking-wider uppercase rounded hover:bg-emerald-900 transition-colors">
+              Schedule Private Consultation
+            </a>
+            <a href="https://www.google.com/maps/place/Dr+Samina+Sohail+%7C+Laseron+Skin+Clinic/data=!4m7!3m6!1s0x38dfbfb95d04bfa9:0xd0c179ea1e9b1399!8m2!3d33.7082606!4d73.0488258!16s%2Fg%2F11yqlx4q2d!19sChIJqb8EXbm_3zgRmRObHup5wdA" target="_blank" rel="noopener noreferrer" class="magnetic-btn inline-flex items-center gap-2 px-5 py-3.5 bg-white border border-emerald-900/15 text-brandText text-sm font-semibold tracking-wider uppercase rounded hover:border-brandAccent transition-colors">
+              <span>View On Google Maps</span>
+              <svg class="w-4 h-4 text-brandAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+          </div>
+
+          <!-- Authority Metrics Strip -->
+          <div class="pt-8 border-t border-emerald-900/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div>
+              <div class="font-heading text-3xl font-bold text-brandText">4.9 ★</div>
+              <div class="text-xs uppercase tracking-wider text-brandMuted font-medium mt-1">Google Rating</div>
+            </div>
+            <div>
+              <div class="font-heading text-3xl font-bold text-brandText">10+ Yrs</div>
+              <div class="text-xs uppercase tracking-wider text-brandMuted font-medium mt-1">Patient Loyalty</div>
+            </div>
+            <div>
+              <div class="font-heading text-3xl font-bold text-brandText">F-8/4</div>
+              <div class="text-xs uppercase tracking-wider text-brandMuted font-medium mt-1">Prime Islamabad</div>
+            </div>
+            <div>
+              <div class="font-heading text-3xl font-bold text-brandText">Ethical</div>
+              <div class="text-xs uppercase tracking-wider text-brandMuted font-medium mt-1">Targeted Care</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Image Feature -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative bg-white p-3 border border-emerald-900/10 shadow-xl rounded-lg">
+            <div class="relative overflow-hidden rounded bg-emerald-50 aspect-[4/5]">
+              <img 
+                src="https://lh3.googleusercontent.com/grass-cs/AL4_8WgVs1oSRQYxktwsITXIJDH9g3B60ElUo2ZxxjmynnGS01zJVzMBi8CE_vukzJLMCwIuSgX6n8-yLungXgW9U3K3QwmuhGIpW0oWLIsP5SX6JUJkQSDemb6bqqe1D64NPnwHkkPEELSZqc5B=w1200-h900-k-no" 
+                alt="Dr Samina Sohail Laseron Skin Clinic interior clinical setting" 
+                loading="lazy" 
+                class="w-full h-full object-cover" 
+                onerror="this.style.display='none'"
+              >
+            </div>
+            <div class="p-4 bg-brandSurface/70 mt-3 rounded border border-brandAccentSoft">
+              <p class="text-xs font-semibold uppercase tracking-wider text-brandAccent">Clinical Facility</p>
+              <p class="text-sm font-medium text-brandText mt-1">House 76, Nazim-ud-din Rd, Sector F-8/4, Islamabad</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Philosophy Section -->
+  <section id="clinical-philosophy" class="py-20 bg-white border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-lg overflow-hidden border border-emerald-900/10 shadow-sm aspect-[4/3]">
+            <img 
+              src="https://lh3.googleusercontent.com/grass-cs/AL4_8WjNNHAJ-8lRkkVRYMBzfTPFRT1iMPOPEpkKkV8rJh-Z2etWqOEdQxUDWO6yFcaux_k2NSwZb_9bYMAT3bK2Tcl-9CANdN8e2bNhfyjkD16Honqqu1Ni3ZGHpOATyiERMhcBbDzieLLrC-Jn=w1200-h900-k-no" 
+              alt="Laseron Skin Clinic clinical equipment and examination suite" 
+              loading="lazy" 
+              class="w-full h-full object-cover" 
+              onerror="this.style.display='none'"
+            >
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="text-xs uppercase tracking-widest text-brandAccent font-bold">Guiding Clinical Principles</div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brandText tracking-tight">
+            "Recommends treatments that are actually required instead of unnecessary procedures."
+          </h2>
+          <p class="text-brandMuted leading-relaxed">
+            At Laseron Skin Clinic, consultations are anchored in honest medical evaluation. Dr. Samina Sohail conducts thorough skin examinations to prescribe targeted interventions—whether laser-assisted resurfacing, wrinkle reduction, or clinical dermatological management—ensuring patient well-being always precedes commercial excess.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 bg-brandBg rounded border border-emerald-900/10">
+              <h3 class="font-heading text-lg font-bold text-brandText mb-1">Direct Physician Care</h3>
+              <p class="text-xs text-brandMuted leading-normal">Every diagnosis and advanced aesthetic administration is supervised by Dr. Samina Sohail.</p>
+            </div>
+            <div class="p-4 bg-brandBg rounded border border-emerald-900/10">
+              <h3 class="font-heading text-lg font-bold text-brandText mb-1">Patient-Centric Longevity</h3>
+              <p class="text-xs text-brandMuted leading-normal">Building sustained treatment relationships extending over a decade with established families.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDGET 1: Master-Detail Service/Practice Explorer -->
+  <section id="services-explorer" class="py-20 bg-brandBg border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs uppercase tracking-widest text-brandAccent font-bold">Interactive Practice Explorer</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brandText tracking-tight mt-1">
+          Targeted Clinical Services &amp; Medical Aesthetics
+        </h2>
+        <p class="text-brandMuted text-sm sm:text-base mt-2">
+          Select a clinical focus below to review the procedural methodology, indications, and physician oversight.
+        </p>
+      </div>
+
+      <!-- Master-Detail Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Interactive Selectable List -->
+        <div class="lg:col-span-5 space-y-3" id="service-list-container" role="tablist" aria-label="Practice Areas">
+          <!-- Item 0 -->
+          <button 
+            type="button" 
+            role="tab" 
+            aria-selected="true" 
+            data-index="0"
+            class="service-item w-full text-left p-5 rounded-lg border border-brandAccent bg-white shadow-sm transition-all flex items-start justify-between group"
+          >
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brandAccent font-bold block mb-1">Practice 01</span>
+              <h3 class="font-heading text-xl font-bold text-brandText group-hover:text-brandAccent transition-colors">
+                Clinical Dermatology Consultation
+              </h3>
+              <p class="text-xs text-brandMuted mt-1 line-clamp-1">In-depth examination of cutaneous conditions and skin barriers.</p>
+            </div>
+            <span class="text-brandAccent ml-2 text-lg font-bold">→</span>
+          </button>
+
+          <!-- Item 1 -->
+          <button 
+            type="button" 
+            role="tab" 
+            aria-selected="false" 
+            data-index="1"
+            class="service-item w-full text-left p-5 rounded-lg border border-emerald-900/10 bg-white/60 hover:bg-white hover:border-emerald-900/30 transition-all flex items-start justify-between group"
+          >
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brandMuted font-bold block mb-1">Practice 02</span>
+              <h3 class="font-heading text-xl font-bold text-brandText group-hover:text-brandAccent transition-colors">
+                Laser &amp; Light Therapies
+              </h3>
+              <p class="text-xs text-brandMuted mt-1 line-clamp-1">Precision clinical laser technologies for pigmentation and texture.</p>
+            </div>
+            <span class="text-brandMuted group-hover:text-brandAccent ml-2 text-lg font-bold">→</span>
+          </button>
+
+          <!-- Item 2 -->
+          <button 
+            type="button" 
+            role="tab" 
+            aria-selected="false" 
+            data-index="2"
+            class="service-item w-full text-left p-5 rounded-lg border border-emerald-900/10 bg-white/60 hover:bg-white hover:border-emerald-900/30 transition-all flex items-start justify-between group"
+          >
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brandMuted font-bold block mb-1">Practice 03</span>
+              <h3 class="font-heading text-xl font-bold text-brandText group-hover:text-brandAccent transition-colors">
+                Wrinkle Reduction &amp; Botox Administration
+              </h3>
+              <p class="text-xs text-brandMuted mt-1 line-clamp-1">Carefully calibrated neuromuscular wrinkle softening treatments.</p>
+            </div>
+            <span class="text-brandMuted group-hover:text-brandAccent ml-2 text-lg font-bold">→</span>
+          </button>
+
+          <!-- Item 3 -->
+          <button 
+            type="button" 
+            role="tab" 
+            aria-selected="false" 
+            data-index="3"
+            class="service-item w-full text-left p-5 rounded-lg border border-emerald-900/10 bg-white/60 hover:bg-white hover:border-emerald-900/30 transition-all flex items-start justify-between group"
+          >
+            <div>
+              <span class="text-xs uppercase tracking-wider text-brandMuted font-bold block mb-1">Practice 04</span>
+              <h3 class="font-heading text-xl font-bold text-brandText group-hover:text-brandAccent transition-colors">
+                Tailored Skin Rejuvenation &amp; Maintenance
+              </h3>
+              <p class="text-xs text-brandMuted mt-1 line-clamp-1">Non-aggressive, medically sound upkeep for persistent skin glow.</p>
+            </div>
+            <span class="text-brandMuted group-hover:text-brandAccent ml-2 text-lg font-bold">→</span>
+          </button>
+        </div>
+
+        <!-- Right: Dynamic Detail Panel -->
+        <div class="lg:col-span-7">
+          <div id="service-detail-card" class="bg-white border border-emerald-900/10 rounded-xl p-8 shadow-sm transition-all duration-300">
+            <div class="flex items-center justify-between border-b border-emerald-900/10 pb-4 mb-6">
+              <div>
+                <span id="detail-code" class="text-xs uppercase tracking-widest font-bold text-brandAccent">Practice 01</span>
+                <h3 id="detail-title" class="text-2xl sm:text-3xl font-bold text-brandText mt-1">
+                  Clinical Dermatology Consultation
+                </h3>
+              </div>
+              <span class="hidden sm:inline-block px-3 py-1 bg-brandSurface text-brandAccent text-xs font-semibold rounded">
+                Direct Supervision
+              </span>
+            </div>
+
+            <p id="detail-desc" class="text-brandMuted text-sm sm:text-base leading-relaxed mb-6">
+              Every appointment starts with an unhurried, rigorous diagnostic assessment of your skin history and ongoing conditions. Dr. Samina Sohail formulates structured medical plans strictly based on necessity, eliminating redundant regimens.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+              <div class="p-4 bg-brandSurface/60 rounded border border-brandAccentSoft">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandAccent block mb-1">Clinical Approach</span>
+                <p id="detail-point1" class="text-xs text-brandText font-medium">Detailed dermatological mapping and root-cause analysis.</p>
+              </div>
+              <div class="p-4 bg-brandSurface/60 rounded border border-brandAccentSoft">
+                <span class="text-xs font-bold uppercase tracking-wider text-brandAccent block mb-1">Patient Guarantee</span>
+                <p id="detail-point2" class="text-xs text-brandText font-medium">Transparent medical guidance without non-essential upsells.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-4 border-t border-emerald-900/10">
+              <a href="#consultation-scheduler" class="magnetic-btn px-5 py-2.5 bg-brandAccent text-white text-xs uppercase font-bold tracking-wider rounded hover:bg-emerald-700 transition-colors">
+                Request Appointment for This Service
+              </a>
+              <a href="tel:+923030509745" class="text-xs uppercase font-bold tracking-wider text-brandMuted hover:text-brandText transition-colors">
+                Or Call: +92 303 0509745
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Clinic Gallery Section -->
+  <section class="py-16 bg-white border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-brandAccent font-bold">Atmosphere &amp; Facility</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-brandText mt-1">Laseron Skin Clinic Environment</h2>
+        </div>
+        <p class="text-xs uppercase tracking-wider text-brandMuted">Nazim-ud-din Road • Sector F-8/4</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="group relative overflow-hidden rounded-lg border border-emerald-900/10 aspect-[4/3]">
+          <img 
+            src="https://live.staticflickr.com/7022/6431915227_9c5291394b_b.jpg" 
+            alt="Clinical precision atmosphere" 
+            loading="lazy" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            onerror="this.style.display='none'"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white text-xs font-medium">Sterile Clinical Standard</span>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-lg border border-emerald-900/10 aspect-[4/3]">
+          <img 
+            src="https://live.staticflickr.com/65535/49674332206_82a3e62d94_b.jpg" 
+            alt="Laser aesthetic technology context" 
+            loading="lazy" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            onerror="this.style.display='none'"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white text-xs font-medium">Modern Aesthetic Practice</span>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-lg border border-emerald-900/10 aspect-[4/3]">
+          <img 
+            src="https://live.staticflickr.com/65535/49674660637_33f302a136_b.jpg" 
+            alt="Focused dermatological care suite" 
+            loading="lazy" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+            onerror="this.style.display='none'"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+            <span class="text-white text-xs font-medium">Private Consultation Suites</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIDGET 2: Real Google Reviews Carousel -->
+  <section id="reviews" class="py-20 bg-brandSurface/40 border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 bg-white border border-brandAccentSoft rounded text-brandAccent text-xs font-bold tracking-wider uppercase mb-2">
+            Verified Google Reviews (4.9 ★)
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brandText tracking-tight">
+            Direct Feedback From Verified Patients
+          </h2>
+        </div>
+        
+        <!-- Controls -->
+        <div class="flex items-center gap-3">
+          <button id="review-prev" class="w-11 h-11 rounded-full border border-emerald-900/15 bg-white flex items-center justify-center text-brandText hover:bg-brandAccent hover:text-white transition-colors" aria-label="Previous review">
+            ←
+          </button>
+          <div id="review-counter" class="text-xs font-mono font-semibold text-brandMuted tracking-widest px-2">
+            01 / 04
+          </div>
+          <button id="review-next" class="w-11 h-11 rounded-full border border-emerald-900/15 bg-white flex items-center justify-center text-brandText hover:bg-brandAccent hover:text-white transition-colors" aria-label="Next review">
+            →
+          </button>
+        </div>
+      </div>
+
+      <!-- Carousel Container -->
+      <div class="relative overflow-hidden">
+        <div id="reviews-track" class="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-500">
+          <!-- Dynamically populated or switchable card via JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WIDGET 3: Consultation Scheduler Form with Confirmation State -->
+  <section id="consultation-scheduler" class="py-20 bg-white border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs uppercase tracking-widest text-brandAccent font-bold">Appointment Scheduling</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brandText tracking-tight">
+            Request an In-Person Consultation
+          </h2>
+          <p class="text-brandMuted leading-relaxed">
+            Please fill out your details. Laseron Skin Clinic operates Monday through Saturday between 12:00 PM and 5:30 PM (Closed Sundays). Our reception will confirm your slot via phone or WhatsApp.
+          </p>
+
+          <div class="p-6 bg-brandBg border border-emerald-900/10 rounded-lg space-y-4">
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-brandAccent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brandText">Location</p>
+                <p class="text-sm text-brandMuted mt-0.5">House 76, Nazim-ud-din Rd, F-8/4, Islamabad</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pt-3 border-t border-emerald-900/10">
+              <svg class="w-5 h-5 text-brandAccent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brandText">Direct Telephone</p>
+                <p class="text-sm text-brandMuted mt-0.5">
+                  <a href="tel:+923030509745" class="hover:text-brandAccent font-medium underline underline-offset-2">+92 303 0509745</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pt-3 border-t border-emerald-900/10">
+              <svg class="w-5 h-5 text-brandAccent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-brandText">Clinical Hours</p>
+                <p class="text-sm text-brandMuted mt-0.5">Mon – Sat: 12:00 PM – 5:30 PM</p>
+                <p class="text-xs text-red-700/80 mt-0.5">Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Card with Dynamic Success State -->
+        <div class="lg:col-span-7">
+          <div class="bg-brandBg border border-emerald-900/15 p-8 sm:p-10 rounded-xl relative">
+            
+            <!-- Default Form State -->
+            <form id="scheduler-form" class="space-y-5" onsubmit="handleSchedulerSubmit(event)">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sched-name" class="block text-xs uppercase tracking-wider font-semibold text-brandText mb-1.5">Full Name *</label>
+                  <input type="text" id="sched-name" required placeholder="e.g. Ayesha Malik" class="w-full px-4 py-2.5 text-sm bg-white border border-emerald-900/20 rounded focus:border-brandAccent focus:outline-none focus:ring-1 focus:ring-brandAccent">
+                </div>
+                <div>
+                  <label for="sched-phone" class="block text-xs uppercase tracking-wider font-semibold text-brandText mb-1.5">Phone Number *</label>
+                  <input type="tel" id="sched-phone" required placeholder="e.g. +92 300 1234567" class="w-full px-4 py-2.5 text-sm bg-white border border-emerald-900/20 rounded focus:border-brandAccent focus:outline-none focus:ring-1 focus:ring-brandAccent">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="sched-service" class="block text-xs uppercase tracking-wider font-semibold text-brandText mb-1.5">Treatment Area *</label>
+                  <select id="sched-service" required class="w-full px-4 py-2.5 text-sm bg-white border border-emerald-900/20 rounded focus:border-brandAccent focus:outline-none focus:ring-1 focus:ring-brandAccent">
+                    <option value="Clinical Dermatology Consultation">Clinical Dermatology Consultation</option>
+                    <option value="Laser & Light Treatments">Laser &amp; Light Treatments</option>
+                    <option value="Botox / Wrinkle Softening">Botox / Wrinkle Softening</option>
+                    <option value="General Skin Rejuvenation">General Skin Rejuvenation</option>
+                    <option value="Other Clinical Inquiry">Other Clinical Inquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="sched-day" class="block text-xs uppercase tracking-wider font-semibold text-brandText mb-1.5">Preferred Day *</label>
+                  <select id="sched-day" required class="w-full px-4 py-2.5 text-sm bg-white border border-emerald-900/20 rounded focus:border-brandAccent focus:outline-none focus:ring-1 focus:ring-brandAccent">
+                    <option value="Monday (12:00 PM - 5:30 PM)">Monday (12:00 – 5:30 PM)</option>
+                    <option value="Tuesday (12:00 PM - 5:30 PM)">Tuesday (12:00 – 5:30 PM)</option>
+                    <option value="Wednesday (12:00 PM - 5:30 PM)">Wednesday (12:00 – 5:30 PM)</option>
+                    <option value="Thursday (12:00 PM - 5:30 PM)">Thursday (12:00 – 5:30 PM)</option>
+                    <option value="Friday (12:00 PM - 5:30 PM)">Friday (12:00 – 5:30 PM)</option>
+                    <option value="Saturday (12:00 PM - 5:30 PM)">Saturday (12:00 – 5:30 PM)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="sched-notes" class="block text-xs uppercase tracking-wider font-semibold text-brandText mb-1.5">Brief Medical Concern (Optional)</label>
+                <textarea id="sched-notes" rows="3" placeholder="Describe symptoms or previous treatments..." class="w-full px-4 py-2.5 text-sm bg-white border border-emerald-900/20 rounded focus:border-brandAccent focus:outline-none focus:ring-1 focus:ring-brandAccent"></textarea>
+              </div>
+
+              <div class="pt-2">
+                <button type="submit" class="magnetic-btn w-full py-3.5 bg-brandAccent text-white text-xs sm:text-sm uppercase tracking-wider font-bold rounded shadow hover:bg-emerald-700 transition-colors">
+                  Confirm Consultation Request
+                </button>
+              </div>
+              <p class="text-[11px] text-center text-brandMuted">
+                Confidentiality strictly maintained. Direct appointment confirmations sent during clinic hours (12–5:30 PM).
+              </p>
+            </form>
+
+            <!-- Success Confirmation State (Hidden initially) -->
+            <div id="scheduler-success" class="hidden py-12 text-center space-y-4">
+              <div class="w-16 h-16 bg-brandSurface text-brandAccent rounded-full flex items-center justify-center mx-auto text-2xl font-bold border border-brandAccentSoft">
+                ✓
+              </div>
+              <h3 class="font-heading text-2xl sm:text-3xl font-bold text-brandText">
+                Consultation Request Registered
+              </h3>
+              <p class="text-sm text-brandMuted max-w-md mx-auto" id="success-summary-text">
+                Thank you. Dr. Samina Sohail's clinic team will contact you to verify your requested time slot.
+              </p>
+              <div class="p-4 bg-white rounded border border-emerald-900/10 max-w-md mx-auto text-left text-xs space-y-1.5">
+                <div class="text-brandMuted">Location: <span class="text-brandText font-semibold">House 76, Nazim-ud-din Rd, F-8/4, Islamabad</span></div>
+                <div class="text-brandMuted">Clinic Direct: <span class="text-brandText font-semibold">+92 303 0509745</span></div>
+                <div class="text-brandMuted">Hours: <span class="text-brandText font-semibold">12:00 PM – 5:30 PM</span></div>
+              </div>
+              <button onclick="resetScheduler()" class="text-xs uppercase font-bold tracking-wider text-brandAccent hover:underline pt-4 block mx-auto">
+                ← Submit another appointment inquiry
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Location & Operating Hours Section -->
+  <section id="location-hours" class="py-20 bg-brandBg border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-widest text-brandAccent font-bold">Directions &amp; Schedule</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brandText tracking-tight mt-1">
+          Visit Laseron Skin Clinic
+        </h2>
+        <p class="text-brandMuted text-sm mt-2">
+          Conveniently situated in Sector F-8/4, Islamabad on Nazim-ud-din Road.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Hours Breakdown Table -->
+        <div class="lg:col-span-6 bg-white p-8 rounded-xl border border-emerald-900/10">
+          <h3 class="font-heading text-2xl font-bold text-brandText mb-6 flex items-center justify-between">
+            <span>Verified Clinic Timings</span>
+            <span class="text-xs font-mono font-medium px-2.5 py-1 bg-brandSurface text-brandAccent rounded">Regular Schedule</span>
+          </h3>
+
+          <ul class="divide-y divide-emerald-900/10 text-sm">
+            <li class="py-3 flex justify-between items-center">
+              <span class="font-medium text-brandText">Monday</span>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="font-medium text-brandText">Tuesday</span>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="font-medium text-brandText">Wednesday</span>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="font-medium text-brandText">Thursday</span>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <div>
+                <span class="font-medium text-brandText">Friday</span>
+                <span class="text-[11px] block text-brandMuted">(Quaid-e-Azam's Birthday / Holidays might differ)</span>
+              </div>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="font-medium text-brandText">Saturday</span>
+              <span class="text-brandMuted font-mono">12:00 PM – 5:30 PM</span>
+            </li>
+            <li class="py-3 flex justify-between items-center bg-red-50/50 px-2 rounded">
+              <span class="font-bold text-red-800">Sunday</span>
+              <span class="text-red-700 font-bold uppercase text-xs">Closed</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Address Card & Navigation CTA -->
+        <div class="lg:col-span-6 bg-brandSurface/50 p-8 rounded-xl border border-brandAccentSoft flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-white border border-brandAccentSoft rounded-full text-brandAccent text-xs font-bold uppercase mb-4">
+              Sector F-8/4 Medical Practice
+            </div>
+
+            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-brandText mb-4">
+              Dr. Samina Sohail | Laseron Skin Clinic
+            </h3>
+
+            <div class="space-y-3 text-sm text-brandMuted">
+              <p class="flex items-start gap-2">
+                <strong class="text-brandText shrink-0">Address:</strong>
+                <span>House number, 76 Nazim-ud-din Rd, F-8/4 F 8/4 F-8, Islamabad, 44000, Pakistan</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <strong class="text-brandText shrink-0">Telephone:</strong>
+                <a href="tel:+923030509745" class="text-brandAccent font-bold hover:underline">+92 303 0509745</a>
+              </p>
+              <p class="flex items-center gap-2">
+                <strong class="text-brandText shrink-0">Google Rating:</strong>
+                <span class="text-brandText font-semibold">4.9 Stars</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="pt-8">
+            <a 
+              href="https://www.google.com/maps/place/Dr+Samina+Sohail+%7C+Laseron+Skin+Clinic/data=!4m7!3m6!1s0x38dfbfb95d04bfa9:0xd0c179ea1e9b1399!8m2!3d33.7082606!4d73.0488258!16s%2Fg%2F11yqlx4q2d!19sChIJqb8EXbm_3zgRmRObHup5wdA" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              class="magnetic-btn w-full inline-flex items-center justify-center gap-2 px-6 py-4 bg-brandText text-white text-xs sm:text-sm uppercase font-bold tracking-wider rounded shadow hover:bg-emerald-950 transition-colors"
+            >
+              <span>Get Directions on Google Maps</span>
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-emerald-900/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div>
+          <span class="font-heading text-xl font-bold text-brandText">Dr. Samina Sohail</span>
+          <span class="text-xs uppercase tracking-widest text-brandMuted block mt-0.5">Laseron Skin Clinic • Islamabad</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-wider text-brandMuted font-medium">
+          <a href="#clinical-philosophy" class="hover:text-brandAccent">Philosophy</a>
+          <a href="#services-explorer" class="hover:text-brandAccent">Services</a>
+          <a href="#reviews" class="hover:text-brandAccent">Reviews</a>
+          <a href="tel:+923030509745" class="hover:text-brandAccent">Call (+92 303 0509745)</a>
+          <a href="https://www.google.com/maps/place/Dr+Samina+Sohail+%7C+Laseron+Skin+Clinic/data=!4m7!3m6!1s0x38dfbfb95d04bfa9:0xd0c179ea1e9b1399!8m2!3d33.7082606!4d73.0488258!16s%2Fg%2F11yqlx4q2d!19sChIJqb8EXbm_3zgRmRObHup5wdA" target="_blank" rel="noopener noreferrer" class="hover:text-brandAccent text-brandAccent font-bold">Maps Direction</a>
+        </div>
+
+        <p class="text-xs text-brandMuted text-center md:text-right">
+          © <span id="year-span"></span> Laseron Skin Clinic. Verified Practice Information.
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript Logic -->
+  <script>
+    document.getElementById('year-span').textContent = new Date().getFullYear();
+
+    // 1. Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = (window.scrollY / (docHeight || 1)) * 100;
+      document.getElementById('scroll-progress').style.width = scrolled + '%';
+    });
+
+    // 2. Cursor Spotlight (Desktop)
+    const spotlight = document.getElementById('cursor-spotlight');
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        spotlight.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+      });
+    } else {
+      spotlight.style.display = 'none';
+    }
+
+    // 3. Three.js Minimal Geometric Mesh in Hero
+    (function initThreeBackground() {
+      const container = document.getElementById('threejs-hero-container');
+      if (!container || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, container.clientWidth / (container.clientHeight || 1), 0.1, 1000);
+      camera.position.z = 25;
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      container.appendChild(renderer.domElement);
+
+      // Clean Icosahedron wireframe
+      const geometry = new THREE.IcosahedronGeometry(11, 1);
+      const wireframe = new THREE.WireframeGeometry(geometry);
+      const line = new THREE.LineSegments(
+        wireframe, 
+        new THREE.LineBasicMaterial({ color: 0x059669, transparent: true, opacity: 0.18 })
+      );
+      scene.add(line);
+
+      // Animate slowly
+      let reqId;
+      function animate() {
+        reqId = requestAnimationFrame(animate);
+        line.rotation.x += 0.0012;
+        line.rotation.y += 0.0018;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        if (!container) return;
+        camera.aspect = container.clientWidth / (container.clientHeight || 1);
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+    })();
+
+    // 4. WIDGET 1: Master-Detail Practice Explorer Data & Handler
+    const servicesData = [
+      {
+        code: "Practice 01",
+        title: "Clinical Dermatology Consultation",
+        desc: "Every appointment starts with an unhurried, rigorous diagnostic assessment of your skin history and ongoing conditions. Dr. Samina Sohail formulates structured medical plans strictly based on necessity, eliminating redundant regimens.",
+        point1: "Detailed dermatological mapping and root-cause analysis.",
+        point2: "Transparent medical guidance without non-essential upsells."
+      },
+      {
+        code: "Practice 02",
+        title: "Laser & Light Therapies",
+        desc: "Targeted clinical laser protocols designed for hyperpigmentation, vascular concerns, and textural resurfacing. Dr. Samina evaluates skin phototypes rigorously to select appropriate wavelengths and energy parameters.",
+        point1: "Calibrated wavelengths calibrated for patient phototypes.",
+        point2: "Focused sessions prioritizing skin barrier integrity."
+      },
+      {
+        code: "Practice 03",
+        title: "Wrinkle Reduction & Botox Administration",
+        desc: "Administered directly with anatomical mastery. Botox treatments smooth kinetic expression lines—such as forehead furrows and crow's feet—while preserving natural facial expressiveness and emotional warmth.",
+        point1: "Gentle dosing for refined, natural non-frozen results.",
+        point2: "Verified clinical products administered directly by Dr. Samina."
+      },
+      {
+        code: "Practice 04",
+        title: "Tailored Skin Rejuvenation & Maintenance",
+        desc: "Longitudinal skin management plans suited to Islamabad's environmental conditions. Formulated for patients seeking steady, healthy skin radiance through proven medical skincare protocols.",
+        point1: "Non-aggressive active regimens customized per patient.",
+        point2: "Consistent multi-year follow-up for steady improvement."
+      }
+    ];
+
+    const serviceButtons = document.querySelectorAll('.service-item');
+    const detailCode = document.getElementById('detail-code');
+    const detailTitle = document.getElementById('detail-title');
+    const detailDesc = document.getElementById('detail-desc');
+    const detailPoint1 = document.getElementById('detail-point1');
+    const detailPoint2 = document.getElementById('detail-point2');
+    const detailCard = document.getElementById('service-detail-card');
+
+    serviceButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const index = parseInt(btn.getAttribute('data-index'), 10);
+        const data = servicesData[index];
+
+        // Update active button state
+        serviceButtons.forEach(b => {
+          b.setAttribute('aria-selected', 'false');
+          b.classList.remove('border-brandAccent', 'bg-white', 'shadow-sm');
+          b.classList.add('border-emerald-900/10', 'bg-white/60');
+          const numSpan = b.querySelector('span:first-child');
+          if (numSpan) {
+            numSpan.classList.remove('text-brandAccent');
+            numSpan.classList.add('text-brandMuted');
+          }
+          const arrow = b.querySelector('span:last-child');
+          if (arrow) {
+            arrow.classList.remove('text-brandAccent');
+            arrow.classList.add('text-brandMuted');
+          }
+        });
+
+        btn.setAttribute('aria-selected', 'true');
+        btn.classList.add('border-brandAccent', 'bg-white', 'shadow-sm');
+        btn.classList.remove('border-emerald-900/10', 'bg-white/60');
+        const numSpan = btn.querySelector('span:first-child');
+        if (numSpan) {
+          numSpan.classList.add('text-brandAccent');
+          numSpan.classList.remove('text-brandMuted');
+        }
+        const arrow = btn.querySelector('span:last-child');
+        if (arrow) {
+          arrow.classList.add('text-brandAccent');
+          arrow.classList.remove('text-brandMuted');
+        }
+
+        // Animate detail update
+        detailCard.style.opacity = '0';
+        detailCard.style.transform = 'translateY(6px)';
+        setTimeout(() => {
+          detailCode.textContent = data.code;
+          detailTitle.textContent = data.title;
+          detailDesc.textContent = data.desc;
+          detailPoint1.textContent = data.point1;
+          detailPoint2.textContent = data.point2;
+          detailCard.style.opacity = '1';
+          detailCard.style.transform = 'translateY(0)';
+        }, 150);
+      });
+    });
+
+    // 5. WIDGET 2: Real Verified Google Reviews Carousel
+    const reviewsData = [
+      {
+        author: "Sarah",
+        stars: "★★★★★",
+        time: "4 months ago",
+        text: "Dr. Samina is very knowledgeable and experienced and guides you very well. She recommends the treatments that are actually required instead of tons of unnecessary treatments. Excellent place, very caring and nice staff. Highly recommended"
+      },
+      {
+        author: "Sweet",
+        stars: "★★★★★",
+        time: "4 months ago",
+        text: "Best person best doctor..lots of love,prayers and best wishes for Dr Samina...best dermatologist i'v ever seen in me life..competent dedicated and loyal with her patients and friendly too.Stay blessed Dr Samina"
+      },
+      {
+        author: "Syed",
+        stars: "★★★★★",
+        time: "3 months ago",
+        text: "My experience is excellent with Dr Samina.I have been going to her place for almost a decade now and I am always satisfied with services offered."
+      },
+      {
+        author: "Meh",
+        stars: "★★★★★",
+        time: "4 months ago",
+        text: "I had a botox here she treated me so well my wrinkles has gone now I am very satisfied from Dr samina she is such a nice person and such a hardworking lady I love her treatments"
+      }
+    ];
+
+    let currentReviewIndex = 0;
+    const track = document.getElementById('reviews-track');
+    const counter = document.getElementById('review-counter');
+
+    function renderReviews() {
+      track.innerHTML = '';
+      
+      // Determine indices for 2 cards on desktop or 1 on mobile
+      const first = reviewsData[currentReviewIndex];
+      const secondIndex = (currentReviewIndex + 1) % reviewsData.length;
+      const second = reviewsData[secondIndex];
+
+      const cards = [first, second];
+      
+      cards.forEach((rev, idx) => {
+        const card = document.createElement('div');
+        card.className = `p-6 sm:p-8 bg-white border border-emerald-900/10 rounded-xl flex flex-col justify-between shadow-sm transition-all duration-300 ${idx === 1 ? 'hidden md:flex' : 'flex'}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-emerald-700 tracking-wider text-sm font-semibold">${rev.stars}</span>
+              <span class="text-[11px] font-mono text-brandMuted uppercase tracking-wider">${rev.time}</span>
+            </div>
+            <p class="text-brandText text-sm sm:text-base leading-relaxed italic mb-6">
+              "${rev.text}"
+            </p>
+          </div>
+          <div class="pt-4 border-t border-emerald-900/10 flex items-center justify-between">
+            <div>
+              <p class="font-heading text-lg font-bold text-brandText">${rev.author}</p>
+              <p class="text-[11px] uppercase tracking-wider text-brandAccent font-semibold">Verified Patient • Laseron Clinic</p>
+            </div>
+            <span class="w-7 h-7 rounded-full bg-brandSurface text-brandAccent text-xs flex items-center justify-center font-bold">G</span>
+          </div>
+        `;
+        track.appendChild(card);
+      });
+
+      counter.textContent = `0${currentReviewIndex + 1} / 0${reviewsData.length}`;
+    }
+
+    document.getElementById('review-prev').addEventListener('click', () => {
+      currentReviewIndex = (currentReviewIndex - 1 + reviewsData.length) % reviewsData.length;
+      renderReviews();
+    });
+
+    document.getElementById('review-next').addEventListener('click', () => {
+      currentReviewIndex = (currentReviewIndex + 1) % reviewsData.length;
+      renderReviews();
+    });
+
+    renderReviews();
+
+    // 6. WIDGET 3: Consultation Scheduler Form Handler
+    function handleSchedulerSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('sched-name').value.trim();
+      const service = document.getElementById('sched-service').value;
+      const day = document.getElementById('sched-day').value;
+
+      document.getElementById('scheduler-form').style.display = 'none';
+      const successBox = document.getElementById('scheduler-success');
+      successBox.classList.remove('hidden');
+
+      document.getElementById('success-summary-text').innerHTML = `
+        Thank you, <strong>${name}</strong>. Your consultation request for <strong>${service}</strong> on <strong>${day}</strong> has been logged. Our staff will confirm your exact slot via telephone during clinic hours.
+      `;
+    }
+
+    function resetScheduler() {
+      document.getElementById('scheduler-form').reset();
+      document.getElementById('scheduler-form').style.display = 'block';
+      document.getElementById('scheduler-success').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
